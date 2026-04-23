@@ -1,13 +1,14 @@
 <?php
+
 /**
  * ICS 2371 — Lab 5: Arrays and Array Operations
  * Task 2: Built-in Array Functions [6 marks]
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     Bramuel Barack 
+ * @student    ENE212-0150/203
  * @lab        Lab 5 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       4/21/2026
  */
 
 // Working dataset — use this array for ALL exercises below
@@ -21,7 +22,9 @@ $scores = [72, 45, 88, 91, 63, 77, 55, 88, 49, 95, 63, 70];
 // Compute and print average (to 2 decimal places)
 
 // TODO: Exercise A — your code here
-
+echo "count: " . count($scores) . "<br>";
+echo "total: " . array_sum($scores) . "<br>";
+echo "average:" . (array_sum($scores) / count($scores)) . "<br>";
 
 // ══════════════════════════════════════════════════════════════
 // EXERCISE B — Sorting
@@ -33,6 +36,12 @@ $scores = [72, 45, 88, 91, 63, 77, 55, 88, 49, 95, 63, 70];
 // Note: explain in a comment why sort() modifies the original array
 
 // TODO: Exercise B — your code here
+sort($scores);
+echo "Ascending: " . implode(",", $scores) . "<br>";
+rsort($scores);
+echo "Descending: " . implode(",", $scores) . "<br>";
+sort(array_reverse($scores));
+echo "Reversed: " . implode(",", $scores) . "<br>";
 
 
 // ══════════════════════════════════════════════════════════════
@@ -45,6 +54,21 @@ $scores = [72, 45, 88, 91, 63, 77, 55, 88, 49, 95, 63, 70];
 //    show how to handle the false return value safely
 
 // TODO: Exercise C — your code here
+echo in_array(88, $scores) ? "true" . "<br>" : "false" . "<br>";
+echo in_array(100, $scores) ? "true" . "<br>" : "false" . "<br>";
+$idx = array_search(91, $scores);
+if ($idx) {
+    echo "Found at $idx" . "<br>";
+}
+$idx2 = array_search(901, $scores);
+if ($idx2) {
+    echo "Found at $idx" . "<br>";
+} else {
+    echo "Not value found" . "<br>";
+}
+
+
+
 
 
 // ══════════════════════════════════════════════════════════════
@@ -58,3 +82,10 @@ $scores = [72, 45, 88, 91, 63, 77, 55, 88, 49, 95, 63, 70];
 // 4. array_reverse() — print reversed array
 
 // TODO: Exercise D — your code here
+array_unique($scores);
+echo "Unique: " . implode(",", $scores) . "<br>";
+array_slice($scores, 2, 5);
+echo "Sliced: " . implode(",", $scores) . "<br>";
+echo implode(",", $scores) . "<br>";
+array_reverse($scores);
+echo "Reversed: " . implode(",", $scores) . "<br>";
