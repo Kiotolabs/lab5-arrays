@@ -1,4 +1,5 @@
 <?php
+
 /**
  * ICS 2371 — Lab 5: Arrays and Array Operations
  * Task 4: Engineering Analysis Using Arrays & Loops [6 marks]
@@ -6,11 +7,11 @@
  * IMPORTANT: Pseudocode AND flowchart required in PDF report
  * before writing code.
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     David Kimutai
+ * @student    ENE212-0062/2023
  * @lab        Lab 5 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       23/04/2026
  */
 
 // ── Scenario: Bridge Load Sensor Analysis ────────────────────
@@ -29,7 +30,54 @@ $max_safe_load   = 18.0; // tonnes — safety threshold
 //   $min    — lowest reading + which sensor
 //   $total  — sum of all readings
 
-// TODO: Step 1 — your code here
+
+$sensor_readings = [12.4, 8.7, 15.2, 19.8, 7.3, 14.6, 11.9, 16.3];
+$sensor_labels   = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"];
+$max_safe_load   = 18.0;
+
+// Initialize variables
+$total = 0;
+$count = 0;
+
+// Initialize max/min with the first element of the array
+$max = $sensor_readings[0];
+$max_sensor = $sensor_labels[0];
+
+$min = $sensor_readings[0];
+$min_sensor = $sensor_labels[0];
+
+// ── STEP 1: Process statistics using a single loop ──────────
+foreach ($sensor_readings as $index => $reading) {
+    // 1. Accumulate Total
+    $total += $reading;
+
+    // 2. Track Count for Mean
+    $count++;
+
+    // 3. Find Maximum
+    if ($reading > $max) {
+        $max = $reading;
+        $max_sensor = $sensor_labels[$index];
+    }
+
+    // 4. Find Minimum
+    if ($reading < $min) {
+        $min = $reading;
+        $min_sensor = $sensor_labels[$index];
+    }
+}
+
+// Compute Mean
+$mean = $total / $count;
+
+// ── OUTPUT RESULTS ───────────────────────────────────────────
+echo "--- Sensor Statistics ---\n";
+echo "Total Sum:     " . $total . " tonnes\n";
+echo "Mean Reading:  " . number_format($mean, 2) . " tonnes\n";
+echo "Highest Load:  " . $max . " tonnes (Sensor: " . $max_sensor . ")\n";
+echo "Lowest Load:   " . $min . " tonnes (Sensor: " . $min_sensor . ")\n";
+
+
 
 
 // ── STEP 2: Above-average count ──────────────────────────────
@@ -38,7 +86,29 @@ $max_safe_load   = 18.0; // tonnes — safety threshold
 // Print: "X of 8 sensors recorded above-average load"
 // Print the list of those sensor labels.
 
-// TODO: Step 2 — your code here
+
+$above_avg = [];
+
+foreach ($sensor_readings as $index => $reading) {
+    if ($reading > $mean) {
+        // Add the corresponding label to our results array
+        $above_avg[] = $sensor_labels[$index];
+    }
+}
+
+// Get the count of sensors found
+$count_above = count($above_avg);
+$total_sensors = count($sensor_readings);
+
+// ── OUTPUT RESULTS ───────────────────────────────────────────
+echo "--- Average Analysis ---\n";
+echo "$count_above of $total_sensors sensors recorded above-average load.\n";
+
+if ($count_above > 0) {
+    echo "Sensors: " . implode(", ", $above_avg) . "\n";
+}
+
+
 
 
 // ── STEP 3: Safety threshold check ───────────────────────────
@@ -50,7 +120,30 @@ $max_safe_load   = 18.0; // tonnes — safety threshold
 //   S1     | 12.4t   | SAFE
 //   S4     | 19.8t   | UNSAFE  ← flag clearly
 
-// TODO: Step 3 — your code here
+
+
+echo "--- SAFETY REPORT ---\n";
+// Table Header
+echo str_pad("Sensor", 8) . " | " . str_pad("Reading", 8) . " | Status\n";
+echo str_repeat("-", 30) . "\n";
+
+foreach ($sensor_readings as $index => $reading) {
+    $label = $sensor_labels[$index];
+
+    // Determine Safety Status
+    if ($reading > $max_safe_load) {
+        $status = "UNSAFE  <-- ALERT";
+    } else {
+        $status = "SAFE";
+    }
+
+    // Print formatted row
+    // str_pad ensures the columns stay aligned regardless of label/number length
+    echo str_pad($label, 8) . " | " . str_pad($reading . "t", 8) . " | " . $status . "\n";
+}
+
+echo str_repeat("-", 30) . "\n";
+
 
 
 // ── STEP 4: Sorted safety report ─────────────────────────────
@@ -60,7 +153,49 @@ $max_safe_load   = 18.0; // tonnes — safety threshold
 // Note: you must track which label belongs to which reading
 // as you sort — use a parallel array technique.
 
-// TODO: Step 4 — your code here
+
+$sensor_readings = [12.4, 8.7, 15.2, 19.8, 7.3, 14.6, 11.9, 16.3];
+$sensor_labels   = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"];
+
+/**
+ * Bubble Sort (Descending) for Parallel Arrays
+ */
+function parallelBubbleSort(&$readings, &$labels)
+{
+    $n = count($readings);
+
+    for ($i = 0; $i < $n - 1; $i++) {
+        for ($j = 0; $j < $n - $i - 1; $j++) {
+            // Check for DESCENDING order (left < right)
+            if ($readings[$j] < $readings[$j + 1]) {
+
+                // 1. Swap the readings
+                $tempVal = $readings[$j];
+                $readings[$j] = $readings[$j + 1];
+                $readings[$j + 1] = $tempVal;
+
+                // 2. IMPORTANT: Swap the labels at the same time
+                $tempLabel = $labels[$j];
+                $labels[$j] = $labels[$j + 1];
+                $labels[$j + 1] = $tempLabel;
+            }
+        }
+    }
+}
+
+// Execute the sort
+parallelBubbleSort($sensor_readings, $sensor_labels);
+
+// Print the sorted safety report
+echo "--- SORTED SENSOR REPORT (DESCENDING) ---\n";
+echo str_pad("Sensor", 8) . " | Reading\n";
+echo str_repeat("-", 20) . "\n";
+
+foreach ($sensor_readings as $index => $reading) {
+    echo str_pad($sensor_labels[$index], 8) . " | " . $reading . "t\n";
+}
+
+
 
 
 // ── Required Test Data Sets — screenshot each ────────────────
