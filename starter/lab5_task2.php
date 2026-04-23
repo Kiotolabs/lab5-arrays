@@ -3,58 +3,68 @@
  * ICS 2371 — Lab 5: Arrays and Array Operations
  * Task 2: Built-in Array Functions [6 marks]
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     Kelvin Mwenda Mutwiri
+ * @student    ENE212-0067/2023
  * @lab        Lab 5 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       23 April 2026
  */
 
-// Working dataset — use this array for ALL exercises below
 $scores = [72, 45, 88, 91, 63, 77, 55, 88, 49, 95, 63, 70];
 
-// ══════════════════════════════════════════════════════════════
-// EXERCISE A — Counting & Summing
-// ══════════════════════════════════════════════════════════════
-// Use count() to print total number of scores
-// Use array_sum() to print total marks
-// Compute and print average (to 2 decimal places)
+// EXERCISE A
+echo "Total scores: " . count($scores) . "\n";
+echo "Total marks: " . array_sum($scores) . "\n";
+$avg = array_sum($scores) / count($scores);
+echo "Average: " . round($avg, 2) . "\n";
 
-// TODO: Exercise A — your code here
+// EXERCISE B
+$arr_asc = $scores;
+sort($arr_asc);
+print_r($arr_asc);
 
+$arr_desc = $scores;
+rsort($arr_desc);
+print_r($arr_desc);
 
-// ══════════════════════════════════════════════════════════════
-// EXERCISE B — Sorting
-// ══════════════════════════════════════════════════════════════
-// 1. Sort $scores ascending using sort() — print result
-// 2. Sort $scores descending using rsort() — print result
-// 3. Sort $scores ascending again and use array_reverse()
-//    to get descending — print result
-// Note: explain in a comment why sort() modifies the original array
+$arr_asc_again = $scores;
+sort($arr_asc_again);
+$rev = array_reverse($arr_asc_again);
+print_r($rev);
 
-// TODO: Exercise B — your code here
+// sort() modifies the original array because it passes the array by reference instead of creating a new copy.
 
+// EXERCISE C
+if(in_array(88, $scores)) {
+    echo "88 exists: true\n";
+} else {
+    echo "88 exists: false\n";
+}
 
-// ══════════════════════════════════════════════════════════════
-// EXERCISE C — Searching
-// ══════════════════════════════════════════════════════════════
-// 1. Use in_array() to check if 88 exists — print true/false
-// 2. Use in_array() to check if 100 exists — print true/false
-// 3. Use array_search() to find the index of 91 — print it
-// 4. Use array_search() on a value that doesn't exist —
-//    show how to handle the false return value safely
+if(in_array(100, $scores)) {
+    echo "100 exists: true\n";
+} else {
+    echo "100 exists: false\n";
+}
 
-// TODO: Exercise C — your code here
+echo "Index of 91: " . array_search(91, $scores) . "\n";
 
+$search_res = array_search(100, $scores);
+if($search_res === false) {
+    echo "Value not found. Safely handled the false return.\n";
+}
 
-// ══════════════════════════════════════════════════════════════
-// EXERCISE D — Transformation Functions
-// ══════════════════════════════════════════════════════════════
-// Use the original $scores array (re-declare if needed)
-// 1. array_unique() — remove duplicates, print result
-// 2. array_slice($scores, 2, 5) — print the slice and
-//    explain what the parameters mean in a comment
-// 3. implode(", ", $scores) — print as comma-separated string
-// 4. array_reverse() — print reversed array
+// EXERCISE D
+$scores = [72, 45, 88, 91, 63, 77, 55, 88, 49, 95, 63, 70];
 
-// TODO: Exercise D — your code here
+$unique = array_unique($scores);
+print_r($unique);
+
+$slice = array_slice($scores, 2, 5);
+print_r($slice);
+// The parameters for array_slice: $scores is the array, 2 is the starting index, and 5 is the length or number of elements to take.
+
+echo implode(", ", $scores) . "\n";
+
+print_r(array_reverse($scores));
+?>
