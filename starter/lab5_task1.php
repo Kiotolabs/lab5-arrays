@@ -3,11 +3,11 @@
  * ICS 2371 — Lab 5: Arrays and Array Operations
  * Task 1: Array Declaration, Initialisation & Traversal [6 marks]
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     [Collins Muchiri]
+ * @student    [ENE212-0059/2023]
  * @lab        Lab 5 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       [23/04/2026]
  */
 
 // ══════════════════════════════════════════════════════════════
@@ -23,7 +23,25 @@
 
 // TODO: Exercise A — your code here
 
+$temperatures = [36.5, 37.1, 38.4, 36.9, 39.2, 37.8];
 
+// Print array
+print_r($temperatures);
+echo "<br>";
+
+// Access 3rd and 5th elements
+echo "3rd: " . $temperatures[2] . "<br>";
+echo "5th: " . $temperatures[4] . "<br>";
+
+// For loop traversal
+for ($i = 0; $i < count($temperatures); $i++) {
+    echo "Reading [$i]: {$temperatures[$i]}°C<br>";
+}
+
+// Foreach traversal
+foreach ($temperatures as $index => $value) {
+    echo "Reading [$index]: {$value}°C<br>";
+}
 // ══════════════════════════════════════════════════════════════
 // EXERCISE B — Associative Array: Student Record
 // ══════════════════════════════════════════════════════════════
@@ -38,7 +56,26 @@
 
 // TODO: Exercise B — your code here
 
+$student = [
+    "name" => "Collins Muchiri",
+    "reg_number" => "ENE212-0059/2023",
+    "course" => "BSc.ECE",
+    "year" => "3.2",
+    "gpa" => "3.2"
+];
 
+// Print full array
+print_r($student);
+echo "<br>";
+
+// Access specific values
+echo "Name: " . $student["name"] . "<br>";
+echo "GPA: " . $student["gpa"] . "<br>";
+
+// Traverse and print key-value pairs
+foreach ($student as $key => $value) {
+    echo "$key : $value<br>";
+}
 // ══════════════════════════════════════════════════════════════
 // EXERCISE C — Array Modification
 // ══════════════════════════════════════════════════════════════
@@ -52,6 +89,33 @@
 
 // TODO: Exercise C — your code here
 
+$fruits = ["mango", "banana", "avocado"];
+
+echo "Initial count: " . count($fruits) . "<br>";
+
+// Add pawpaw
+array_push($fruits, "pawpaw");
+print_r($fruits); echo "<br>";
+echo "Count: " . count($fruits) . "<br>";
+
+// Add guava
+$fruits[] = "guava";
+print_r($fruits); echo "<br>";
+echo "Count: " . count($fruits) . "<br>";
+
+// Remove last element
+$last = array_pop($fruits);
+echo "Popped: $last<br>";
+echo "Count: " . count($fruits) . "<br>";
+
+// Remove banana
+$key = array_search("banana", $fruits);
+if ($key !== false) {
+    unset($fruits[$key]);
+}
+
+print_r($fruits); echo "<br>";
+echo "Count: " . count($fruits) . "<br>";
 
 // ══════════════════════════════════════════════════════════════
 // EXERCISE D — Nested Array
@@ -62,3 +126,15 @@
 // result for each student showing name and total marks.
 
 // TODO: Exercise D — your code here
+$lab_results = [
+    ["name" => "Jane", "cat_total" => 45, "exam" => 45],
+    ["name" => "John", "cat_total" => 40, "exam" => 30],
+    ["name" => "Mary", "cat_total" => 40, "exam" => 48],
+];
+
+foreach ($lab_results as $student) {
+    $total = $student["cat_total"] + $student["exam"];
+    echo "{$student['name']} | CAT: {$student['cat_total']} | Exam: {$student['exam']} | Total: $total<br>";
+}
+
+?>

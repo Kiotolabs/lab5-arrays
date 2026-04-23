@@ -6,11 +6,11 @@
  * IMPORTANT: Pseudocode AND flowchart required in PDF report
  * before writing code.
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     [Collins Muchiri]
+ * @student    [ENE212-0059/2023]
  * @lab        Lab 5 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       [23/04/2026]
  */
 
 // ── Scenario: Bridge Load Sensor Analysis ────────────────────
@@ -30,6 +30,25 @@ $max_safe_load   = 18.0; // tonnes — safety threshold
 //   $total  — sum of all readings
 
 // TODO: Step 1 — your code here
+$mean = 0;
+$total = 0;
+$max = $sensor_readings[0];
+$max_label = $sensor_labels[0];
+$min = $sensor_readings[0];
+$min_label = $sensor_labels[0];
+
+for ($i = 0; $i < count($sensor_readings); $i++) {
+    $total += $sensor_readings[$i];
+    if ($sensor_readings[$i] > $max) {
+        $max = $sensor_readings[$i];
+        $max_label = $sensor_labels[$i];
+    }
+    if ($sensor_readings[$i] < $min) {
+        $min = $sensor_readings[$i];
+        $min_label = $sensor_labels[$i];
+    }
+}
+$mean = round($total / count($sensor_readings), 2);
 
 
 // ── STEP 2: Above-average count ──────────────────────────────
@@ -40,6 +59,14 @@ $max_safe_load   = 18.0; // tonnes — safety threshold
 
 // TODO: Step 2 — your code here
 
+$above_avg = [];
+foreach ($sensor_readings as $index => $val) {
+    if ($val > $mean) {
+        $above_avg[] = $sensor_labels[$index];
+    }
+}
+echo "Number of sensors recording above-average load: " . count($above_avg) . " of 8<br>";
+echo "Sensors above average: " . implode(", ", $above_avg) . "<br>";
 
 // ── STEP 3: Safety threshold check ───────────────────────────
 // Check each sensor against $max_safe_load (18.0 tonnes)
@@ -51,7 +78,15 @@ $max_safe_load   = 18.0; // tonnes — safety threshold
 //   S4     | 19.8t   | UNSAFE  ← flag clearly
 
 // TODO: Step 3 — your code here
-
+echo "<pre>";
+echo "--- BRIDGE SAFETY REPORT ---<br>";
+echo str_pad("Sensor", 8) . " | " . str_pad("Reading", 10) . " | Status<br>";
+echo "------------------------------------<br>";
+foreach ($sensor_readings as $index => $reading) {
+    $status = ($reading > $max_safe_load) ? "UNSAFE" : "SAFE";
+    echo str_pad($sensor_labels[$index], 8) . " | " . str_pad($reading . "t", 10) . " | $status<br>";
+}
+echo "</pre>";
 
 // ── STEP 4: Sorted safety report ─────────────────────────────
 // Sort the sensor readings in DESCENDING order using your
@@ -61,6 +96,34 @@ $max_safe_load   = 18.0; // tonnes — safety threshold
 // as you sort — use a parallel array technique.
 
 // TODO: Step 4 — your code here
+$n = count($sensor_readings);
+for ($i = 0; $i < $n - 1; $i++) {
+    for ($j = 0; $j < $n - $i - 1; $j++) {
+        if ($sensor_readings[$j] < $sensor_readings[$j+1]) {
+            $temp_r = $sensor_readings[$j];
+            $sensor_readings[$j] = $sensor_readings[$j+1];
+            $sensor_readings[$j+1] = $temp_r;
+            
+            $temp_l = $sensor_labels[$j];
+            $sensor_labels[$j] = $sensor_labels[$j+1];
+            $sensor_labels[$j+1] = $temp_l;
+        }
+    }
+}
+// FINAL SUMMARY OUTPUT
+echo "<br>--- SUMMARY STATISTICS ---<br>";
+echo "Total Load:    " . number_format($total, 2) . "t<br>";
+echo "Mean Load:     " . number_format($mean, 2) . "t<br>";
+echo "Highest Load:  " . $max . " (" . $max_label . ")<br>";
+echo "Lowest Load:   " . $min . " (" . $min_label . ")<br>";
+echo count($above_avg) . " of " . count($sensor_readings) . " sensors recorded above-average load.<br>";
+
+echo "<br>--- SORTED LOADINGS (Highest First) ---<br>";
+foreach ($sensor_readings as $i => $r) {
+    echo $sensor_labels[$i] . ": " . $r . "t<br>";
+}
+echo "</pre>";
+?>
 
 
 // ── Required Test Data Sets — screenshot each ────────────────
