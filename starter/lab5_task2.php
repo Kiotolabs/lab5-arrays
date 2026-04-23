@@ -1,4 +1,4 @@
-v<?php
+<?php
 /**
  * ICS 2371 — Lab 5: Arrays and Array Operations
  * Task 2: Built-in Array Functions [6 marks]
@@ -10,119 +10,61 @@ v<?php
  * @date       23 April 2026
  */
 
-// Working dataset — use this array for ALL exercises below
 $scores = [72, 45, 88, 91, 63, 77, 55, 88, 49, 95, 63, 70];
 
-// ══════════════════════════════════════════════════════════════
-// EXERCISE A — Counting & Summing
-// ══════════════════════════════════════════════════════════════
-$total_marks = array_sum($scores);
-$total_scores = count($scores);                 
-$average = $total_marks / $total_scores;
+// EXERCISE A
+echo "Total scores: " . count($scores) . "\n";
+echo "Total marks: " . array_sum($scores) . "\n";
+$avg = array_sum($scores) / count($scores);
+echo "Average: " . round($avg, 2) . "\n";
 
-echo "Total number of scores: $total_scores\n";
-echo "Total marks: $total_marks\n";
-echo "Average: " . number_format($average, 2) . "\n\n";
+// EXERCISE B
+$arr_asc = $scores;
+sort($arr_asc);
+print_r($arr_asc);
 
+$arr_desc = $scores;
+rsort($arr_desc);
+print_r($arr_desc);
 
-// ══════════════════════════════════════════════════════════════
-// EXERCISE B — Sorting
-// ══════════════════════════════════════════════════════════════
-echo "--- EXERCISE B ---\n";
+$arr_asc_again = $scores;
+sort($arr_asc_again);
+$rev = array_reverse($arr_asc_again);
+print_r($rev);
 
-// To keep the original array intact for later exercises, we'll work on copies here
-$scores_asc = $scores;
-$scores_desc = $scores;
+// sort() modifies the original array because it passes the array by reference instead of creating a new copy.
 
-// 1. Sort ascending using sort()
-sort($scores_asc);
-echo "1. Sorted ascending:\n";
-print_r($scores_asc);
-
-// 2. Sort descending using rsort()
-rsort($scores_desc);
-echo "\n2. Sorted descending:\n";
-print_r($scores_desc);
-
-// 3. Sort ascending again and use array_reverse()
-$scores_temp = $scores;
-sort($scores_temp);
-$reversed_desc = array_reverse($scores_temp);
-echo "\n3. Sorted ascending then array_reverse():\n";
-print_r($reversed_desc);
-
-/* * NOTE: Why does sort() modify the original array?
- * * The sort() function (and rsort()) accepts the array parameter by reference 
- * (indicated by &$array in the PHP documentation). This means it modifies 
- * the actual memory location of the array you pass into it, rather than 
- * creating and returning a new sorted copy. It returns a boolean (true on 
- * success, false on failure).
- */
-echo "\n";
-
-
-// ══════════════════════════════════════════════════════════════
-// EXERCISE C — Searching
-// ══════════════════════════════════════════════════════════════
-echo "--- EXERCISE C ---\n";
-
-// 1. Check if 88 exists
-$has_88 = in_array(88, $scores) ? 'true' : 'false';
-echo "1. Does 88 exist? $has_88\n";
-
-// 2. Check if 100 exists
-$has_100 = in_array(100, $scores) ? 'true' : 'false';
-echo "2. Does 100 exist? $has_100\n";
-
-// 3. Find the index of 91
-$index_91 = array_search(91, $scores);
-echo "3. Index of 91: $index_91\n";
-
-// 4. Safely handle a value that doesn't exist (e.g., 100)
-$missing_index = array_search(100, $scores);
-
-echo "4. Safely checking for a missing value:\n";
-// We use strict equality (===) because array_search can return 0 (which evaluates to false) 
-// if the element is found at index 0.
-if ($missing_index === false) {
-    echo "   Value not found in the array.\n";
+// EXERCISE C
+if(in_array(88, $scores)) {
+    echo "88 exists: true\n";
 } else {
-    echo "   Value found at index: $missing_index\n";
+    echo "88 exists: false\n";
 }
-echo "\n";
 
+if(in_array(100, $scores)) {
+    echo "100 exists: true\n";
+} else {
+    echo "100 exists: false\n";
+}
 
-// ══════════════════════════════════════════════════════════════
-// EXERCISE D — Transformation Functions
-// ══════════════════════════════════════════════════════════════
-echo "--- EXERCISE D ---\n";
+echo "Index of 91: " . array_search(91, $scores) . "\n";
 
-// Re-declare to ensure we have the exact original order
+$search_res = array_search(100, $scores);
+if($search_res === false) {
+    echo "Value not found. Safely handled the false return.\n";
+}
+
+// EXERCISE D
 $scores = [72, 45, 88, 91, 63, 77, 55, 88, 49, 95, 63, 70];
 
-// 1. Remove duplicates
-$unique_scores = array_unique($scores);
-echo "1. Unique scores:\n";
-print_r($unique_scores);
+$unique = array_unique($scores);
+print_r($unique);
 
-// 2. array_slice
-$sliced_scores = array_slice($scores, 2, 5);
-echo "\n2. Sliced scores:\n";
-print_r($sliced_scores);
-/*
- * PARAMETERS EXPLANATION for array_slice($scores, 2, 5):
- * - $scores: The input array.
- * - 2: The offset (start index). It starts taking elements from index 2 (the 3rd element, 88).
- * - 5: The length. It returns exactly 5 elements starting from that offset.
- */
+$slice = array_slice($scores, 2, 5);
+print_r($slice);
+// The parameters for array_slice: $scores is the array, 2 is the starting index, and 5 is the length or number of elements to take.
 
-// 3. Implode
-$scores_string = implode(", ", $scores);
-echo "\n3. Imploded string: $scores_string\n";
+echo implode(", ", $scores) . "\n";
 
-// 4. Reverse
-$reversed_scores = array_reverse($scores);
-echo "\n4. Reversed original array:\n";
-print_r($reversed_scores);
-
+print_r(array_reverse($scores));
 ?>
