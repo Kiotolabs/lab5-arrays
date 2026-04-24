@@ -6,11 +6,11 @@
  * IMPORTANT: Pseudocode AND flowchart required in PDF report
  * before writing code.
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     Robin Wanyonyi
+ * @student    ENE212-0208/2023
  * @lab        Lab 5 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       24/04/2026
  */
 
 // ── Scenario: Bridge Load Sensor Analysis ────────────────────
@@ -69,3 +69,112 @@ $max_safe_load   = 18.0; // tonnes — safety threshold
 //        → all SAFE, mean 5.45t, above-avg = 4 sensors
 // Set C: [20.1, 21.3, 19.9, 22.0, 18.5, 20.8, 19.2, 21.7]
 //        → all UNSAFE (all exceed 18.0t)
+
+// Required Test Data Sets
+$test_sets = [
+	"A" => [
+		"readings" => [12.4, 8.7, 15.2, 19.8, 7.3, 14.6, 11.9, 16.3],
+		"labels" => ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"],
+		"expected" => "S4 UNSAFE, mean ≈13.28t"
+	],
+	"B" => [
+		"readings" => [5.1, 5.3, 5.5, 5.8],
+		"labels" => ["S1", "S2", "S3", "S4"],
+		"expected" => "All SAFE, mean 5.45t, 4 above-avg"
+	],
+	"C" => [
+		"readings" => [20.1, 21.3, 19.9, 22.0, 18.5, 20.8, 19.2, 21.7],
+		"labels" => ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"],
+		"expected" => "All UNSAFE"
+	]
+];
+
+echo "<table border='1' style='width: 100%; border-collapse: collapse;'>";
+echo "<tr style='background-color: #333; color: white;'><th>Set</th><th>Readings</th><th>Expected</th></tr>";
+
+foreach ($test_sets as $set_name => $set_data) {
+	echo "<tr>";
+	echo "<td><strong>" . $set_name . "</strong></td>";
+	echo "<td>" . implode(", ", $set_data["readings"]) . "</td>";
+	echo "<td>" . $set_data["expected"] . "</td>";
+	echo "</tr>";
+}
+echo "</table>";
+
+echo "<hr><br>";
+
+$max_safe_load = 18.0;
+
+foreach ($test_sets as $set_name => $set_data) {
+	$sensor_readings = $set_data["readings"];
+	$sensor_labels = $set_data["labels"];
+
+	echo "SET $set_name<br>";
+	echo "Readings: " . implode(", ", $sensor_readings) . "<br>";
+
+	echo "<br>STEP 1<br>";
+	// Compute $mean, $max (+ which sensor), $min (+ which sensor), $total
+	$sum = array_sum($sensor_readings);
+	$mean = $sum / count($sensor_readings);
+	$max = max($sensor_readings);
+	$max_sensor = array_search($max, $sensor_readings);
+	$min = min($sensor_readings);
+	$min_sensor = array_search($min, $sensor_readings);
+	$total = $sum;
+
+	echo "Mean: " . round($mean, 2) . "<br>";
+	echo "Max: " . $max . " (" . $sensor_labels[$max_sensor] . ")<br>";
+	echo "Min: " . $min . " (" . $sensor_labels[$min_sensor] . ")<br>";
+	echo "Total: " . $total . "<br>";
+
+	echo "<br>STEP 2<br>";
+	$above_avg = [];
+	foreach ($sensor_readings as $index => $reading) {
+		if ($reading > $mean) {
+			$above_avg[] = $sensor_labels[$index];
+		}
+	}
+	echo count($above_avg) . " of " . count($sensor_readings) . " sensors recorded above-average load<br>";
+
+	echo "<br>STEP 3<br>";
+	// Check each sensor against 18.0 — flag as SAFE or UNSAFE
+	// Print a formatted table: Sensor | Reading | Status
+	echo "<table border='1'>";
+	echo "<tr><th>Sensor</th><th>Reading</th><th>Status</th></tr>";
+	$unsafe_count = 0;
+	foreach ($sensor_readings as $index => $reading) {
+		$status = ($reading <= $max_safe_load) ? "SAFE" : "UNSAFE";
+		if ($status === "UNSAFE") {
+			$unsafe_count++;
+		}
+		echo "<tr><td>" . $sensor_labels[$index] . "</td><td>" . $reading . "</td><td>" . $status . "</td></tr>";
+	}
+	echo "</table>";
+	echo $unsafe_count . " UNSAFE<br>";
+
+	echo "<br>STEP 4<br>";
+	// Sort readings descending using your bubble sort from Task 3
+	// Track sensor labels alongside readings using a parallel array
+	$readings = $sensor_readings;
+	$labels = $sensor_labels;
+	$n = count($readings);
+
+	for ($i = 0; $i < $n - 1; $i++) {
+		for ($j = 0; $j < $n - 1 - $i; $j++) {
+			if ($readings[$j] < $readings[$j + 1]) {
+				$temp = $readings[$j];
+				$readings[$j] = $readings[$j + 1];
+				$readings[$j + 1] = $temp;
+
+				$temp_label = $labels[$j];
+				$labels[$j] = $labels[$j + 1];
+				$labels[$j + 1] = $temp_label;
+			}
+		}
+	}
+
+	echo "Sorted readings (descending): " . implode(", ", $readings) . "<br>";
+	echo "Corresponding sensor labels: " . implode(", ", $labels) . "<br>";
+
+	echo "<hr><br>";
+}
