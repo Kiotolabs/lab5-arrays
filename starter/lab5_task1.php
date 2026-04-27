@@ -3,62 +3,117 @@
  * ICS 2371 — Lab 5: Arrays and Array Operations
  * Task 1: Array Declaration, Initialisation & Traversal [6 marks]
  *
- * @author     [Your Full Name]
- * @student    [Your Reg Number, e.g. SCT212-XXXX/2024]
+ * @author     Declan Munene
+ * @student    ENE212-0061/2023
  * @lab        Lab 5 of 14
  * @unit       ICS 2371
- * @date       [Date completed]
+ * @date       April 27, 2026
  */
 
 // ══════════════════════════════════════════════════════════════
 // EXERCISE A — Indexed Array: Sensor Readings
 // ══════════════════════════════════════════════════════════════
-// Declare an indexed array $temperatures with 6 float values:
-// 36.5, 37.1, 38.4, 36.9, 39.2, 37.8
-// 1. Print the array using print_r()
-// 2. Access and print the 3rd and 5th elements by index
-// 3. Traverse using a for loop — print each value with its index:
-//    "Reading [0]: 36.5°C"
-// 4. Traverse using foreach — same output format
+echo "--- EXERCISE A ---\n";
 
-// TODO: Exercise A — your code here
+$temperatures = [36.5, 37.1, 38.4, 36.9, 39.2, 37.8];
 
+// 1. Print using print_r()
+print_r($temperatures);
+
+// 2. Access 3rd (index 2) and 5th (index 4) elements
+echo "3rd element: " . $temperatures[2] . "°C\n";
+echo "5th element: " . $temperatures[4] . "°C\n\n";
+
+// 3. Traverse with for loop
+echo "For Loop Traversal:\n";
+for ($i = 0; $i < count($temperatures); $i++) {
+    echo "Reading [$i]: " . $temperatures[$i] . "°C\n";
+}
+
+// 4. Traverse with foreach
+echo "\nForeach Traversal:\n";
+foreach ($temperatures as $index => $value) {
+    echo "Reading [$index]: " . $value . "°C\n";
+}
+echo "\n";
 
 // ══════════════════════════════════════════════════════════════
 // EXERCISE B — Associative Array: Student Record
 // ══════════════════════════════════════════════════════════════
-// Declare an associative array $student with keys:
-// "name", "reg_number", "course", "year", "gpa"
-// Use your own details as values.
-// 1. Print the full array with print_r()
-// 2. Access and print name and gpa individually
-// 3. Traverse with foreach (key => value) and print:
-//    "name: Jane Wanjiku"
-//    "reg_number: SCT212-0001/2024"  etc.
+echo "--- EXERCISE B ---\n";
 
-// TODO: Exercise B — your code here
+$student = [
+    "name"       => "Alex Kariuki",
+    "reg_number" => "SCT212-0542/2024",
+    "course"     => "BSc. Computer Science",
+    "year"       => 2,
+    "gpa"        => 3.8
+];
 
+// 1. Print full array
+print_r($student);
+
+// 2. Access individually
+echo "Name: " . $student['name'] . "\n";
+echo "GPA: " . $student['gpa'] . "\n\n";
+
+// 3. Traverse with foreach
+foreach ($student as $key => $value) {
+    echo "$key: $value\n";
+}
+echo "\n";
 
 // ══════════════════════════════════════════════════════════════
 // EXERCISE C — Array Modification
 // ══════════════════════════════════════════════════════════════
-// Start with: $fruits = ["mango", "banana", "avocado"];
-// 1. Add "pawpaw" using array_push()
-// 2. Add "guava" using the [] syntax
-// 3. Print the array after each addition
-// 4. Remove the last element using array_pop() — print result
-// 5. Remove "banana" using unset() — print result
-// 6. Print count() before and after each modification
+echo "--- EXERCISE C ---\n";
 
-// TODO: Exercise C — your code here
+$fruits = ["mango", "banana", "avocado"];
+echo "Initial count: " . count($fruits) . "\n";
 
+// 1. Add "pawpaw" with array_push()
+array_push($fruits, "pawpaw");
+echo "After array_push (count " . count($fruits) . "):\n";
+print_r($fruits);
+
+// 2. Add "guava" with [] syntax
+$fruits[] = "guava";
+echo "After [] syntax (count " . count($fruits) . "):\n";
+print_r($fruits);
+
+// 4. Remove last element with array_pop()
+array_pop($fruits);
+echo "After array_pop (count " . count($fruits) . "):\n";
+print_r($fruits);
+
+// 5. Remove "banana" with unset()
+unset($fruits[1]);
+echo "After unset banana (count " . count($fruits) . "):\n";
+print_r($fruits);
+echo "\n";
 
 // ══════════════════════════════════════════════════════════════
 // EXERCISE D — Nested Array
 // ══════════════════════════════════════════════════════════════
-// Declare a nested associative array $lab_results with
-// at least 3 students, each having: name, cat_total, exam
-// Traverse with nested foreach and print a formatted
-// result for each student showing name and total marks.
+echo "--- EXERCISE D ---\n";
 
-// TODO: Exercise D — your code here
+$lab_results = [
+    ["name" => "Alice Wanjiku", "cat_total" => 25, "exam" => 60],
+    ["name" => "Brian Otieno",  "cat_total" => 22, "exam" => 55],
+    ["name" => "Catherine Mutua", "cat_total" => 28, "exam" => 65]
+];
+
+foreach ($lab_results as $student_record) {
+    $total_marks = 0;
+    $current_name = "";
+    
+    foreach ($student_record as $key => $value) {
+        if ($key == "name") {
+            $current_name = $value;
+        } else {
+            $total_marks += $value;
+        }
+    }
+    echo "Student: $current_name | Total Marks: $total_marks\n";
+}
+?>
